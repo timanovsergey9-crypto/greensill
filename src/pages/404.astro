@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../data/paths';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="That GreenSill page could not be found. Return home for windowsill herb guides and printables."
+  canonicalPath="/"
+>
+  <section class="page-hero">
+    <div class="reading">
+      <p class="eyebrow">Missing page</p>
+      <h1>This leaf is not on the sill</h1>
+      <p class="lede">The page may have moved. Start again from the home page or open the free herb cheat sheet.</p>
+      <div class="button-row">
+        <a class="button button-primary" href={withBase('/')}>Back home</a>
+        <a class="button button-secondary" href={withBase('/posts/5-windowsill-herbs-cheat-sheet')}>Herb cheat sheet</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

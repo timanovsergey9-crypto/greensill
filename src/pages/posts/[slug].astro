@@ -1,0 +1,104 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import ShopGrid from '../../components/ShopGrid.astro';
+import { SITE } from '../../data/site';
+import { absoluteUrl, withBase } from '../../data/paths';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const published = post.data.pubDate.toISOString();
+const displayDate = post.data.pubDate.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+
+const related = (await getCollection('posts'))
+  .filter((entry) => entry.id !== post.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={`/posts/${post.id}`}
+  ogType="article"
+  ogImage={post.data.hero}
+  ogImageAlt={post.data.heroAlt}
+  publishedTime={published}
+  keywords={post.data.keywords}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.data.title,
+    description: post.data.description,
+    image: [absoluteUrl(post.data.hero)],
+    datePublished: published,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: absoluteUrl(`/posts/${post.id}`),
+  }}
+>
+  <article class="page-hero">
+    <div class="reading">
+      <p class="eyebrow">
+        <a href={withBase(`/boards/${post.data.boardSlug}`)}>{post.data.board}</a>
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="meta">Published {displayDate}</p>
+      <p class="disclosure">
+        This post contains affiliate links. If you buy through them, GreenSill may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.
+        <a href={withBase('/affiliate-disclosure')}>Read the full disclosure</a>.
+      </p>
+      <figure class="article-hero">
+        <img
+          src={withBase(post.data.hero)}
+          alt={post.data.heroAlt}
+          width={post.data.heroWidth}
+          height={post.data.heroHeight}
+        />
+      </figure>
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        post.data.pinUrl && (
+          <p>
+            <a href={post.data.pinUrl} rel="noopener noreferrer">See the matching pin on Pinterest</a>
+          </p>
+        )
+      }
+      <ShopGrid ids={post.data.shop} heading="Kitchen Garden Essentials" />
+      <Newsletter id={`newsletter-${post.id}`} />
+      <section>
+        <h2>More from the sill</h2>
+        <div class="card-grid">
+          {
+            related.map((entry) => (
+              <article class="post-card">
+                <a href={withBase(`/posts/${entry.id}`)}>
+                  <img src={withBase(entry.data.hero)} alt={entry.data.heroAlt} width={entry.data.heroWidth} height={entry.data.heroHeight} loading="lazy" />
+                  <div class="card-body">
+                    <h3>{entry.data.title}</h3>
+                    <p>{entry.data.description}</p>
+                  </div>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

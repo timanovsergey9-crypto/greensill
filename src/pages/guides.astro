@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { withBase } from '../data/paths';
+---
+
+<BaseLayout
+  title="Guides & Printables"
+  description="Free windowsill herb cheat sheet preview and upcoming printable kitchen-garden guides from GreenSill."
+  canonicalPath="/guides"
+  ogImage="/images/pin-001-wide.jpg"
+  ogImageAlt="Five herbs on a sunny kitchen windowsill"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Keep a card by the sink</p>
+      <h1>Guides & Printables</h1>
+      <p class="lede">
+        Short kitchen-garden cards you can print, pin, or tuck beside the watering can. The first free printable is ready to preview. More mini guides are on the way.
+      </p>
+
+      <div class="preview-sheet">
+        <p class="pill">Free printable preview</p>
+        <h2>Windowsill Herb Light & Water Cheat Sheet</h2>
+        <p>
+          Basil wants bright light and evenly moist soil. Mint prefers its own pot. Rosemary likes to dry a little between waterings. Parsley and chives are steady companions for a sunny kitchen window.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Herb</th>
+                <th>Light</th>
+                <th>Water</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Basil</td>
+                <td>6+ hours of bright light</td>
+                <td>Keep evenly moist, never soggy</td>
+              </tr>
+              <tr>
+                <td>Mint</td>
+                <td>Bright light, some afternoon ease</td>
+                <td>Water when the top of the soil feels dry</td>
+              </tr>
+              <tr>
+                <td>Rosemary</td>
+                <td>The sunniest spot you have</td>
+                <td>Let the top inch dry before watering</td>
+              </tr>
+              <tr>
+                <td>Parsley</td>
+                <td>Bright light, 4 to 6 hours</td>
+                <td>Keep lightly moist</td>
+              </tr>
+              <tr>
+                <td>Chives</td>
+                <td>Bright light</td>
+                <td>Water when the surface begins to dry</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <a class="button button-primary" href={withBase('/printables/windowsill-herb-cheat-sheet')}>Open the printable cheat sheet</a>
+        </p>
+      </div>
+
+      <h2>Coming next</h2>
+      <div class="card-grid">
+        <article class="guide-card">
+          <div class="card-body">
+            <p class="pill">Mini guide</p>
+            <h3>7-Day Microgreens Counter Card</h3>
+            <p>A fridge-door timeline for soaking, covering, uncovering, and harvesting a first tray.</p>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div class="card-body">
+            <p class="pill">Mini guide</p>
+            <h3>Grocery Basil Rescue Card</h3>
+            <p>The five kitchen habits that help a supermarket basil plant settle into a real pot.</p>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div class="card-body">
+            <p class="pill">Checklist</p>
+            <h3>Small-Space Herb Styling List</h3>
+            <p>A short styling and care list for narrow sills, grouped pots, and dim corners.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="reading" style="width: min(720px, 100%); margin-top: 2rem;">
+        <Newsletter />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

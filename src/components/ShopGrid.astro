@@ -1,0 +1,29 @@
+---
+import { amazonSearchUrl, getAffiliateItems } from '../data/affiliates';
+
+interface Props {
+  ids: string[];
+  heading?: string;
+}
+
+const { ids, heading = 'Shop the Setup' } = Astro.props;
+const items = getAffiliateItems(ids);
+---
+
+<section class="shop-section" aria-labelledby="shop-heading">
+  <h2 id="shop-heading">{heading}</h2>
+  <p class="meta">A short list of useful pieces for this setup. Links open an Amazon search for each item.</p>
+  <div class="shop-grid">
+    {
+      items.map((item) => (
+        <article class="shop-card">
+          <h3>{item.name}</h3>
+          <p>{item.blurb}</p>
+          <a href={amazonSearchUrl(item.query)} rel="sponsored noopener noreferrer" target="_blank">
+            Search on Amazon
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>

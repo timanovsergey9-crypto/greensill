@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { BOARDS, getBoard } from '../../data/boards';
+import { withBase } from '../../data/paths';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { slug: board.slug } }));
+}
+
+const { slug } = Astro.params;
+const board = getBoard(slug ?? '');
+if (!board) {
+  throw new Error(`Unknown board: ${slug}`);
+}
+
+const posts = (await getCollection('posts'))
+  .filter((post) => post.data.boardSlug === board.slug)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title={board.title}
+  description={board.description}
+  canonicalPath={`/boards/${board.slug}`}
+  ogImage={board.image}
+  ogImageAlt={board.imageAlt}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Pinterest board</p>
+      <h1>{board.title}</h1>
+      <p class="lede">{board.description}</p>
+      <figure class="article-hero">
+        <img src={withBase(board.image)} alt={board.imageAlt} width="1280" height="720" />
+      </figure>
+      <div class="card-grid">
+        {
+          posts.map((post) => (
+            <article class="post-card">
+              <a href={withBase(`/posts/${post.id}`)}>
+                <img src={withBase(post.data.hero)} alt={post.data.heroAlt} width={post.data.heroWidth} height={post.data.heroHeight} />
+                <div class="card-body">
+                  <h2>{post.data.title}</h2>
+                  <p>{post.data.description}</p>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <div class="reading" style="width: min(720px, 100%); margin-top: 2rem;">
+        <Newsletter id={`newsletter-${board.slug}`} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+interface Props {
+  id?: string;
+}
+
+const { id = 'newsletter' } = Astro.props;
+---
+
+<section class="newsletter" aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>Get the Free Windowsill Herb Cheat Sheet</h2>
+  <p>
+    A calm one-page reminder for basil, mint, rosemary, parsley, and chives: light, water, and the small habits that keep a kitchen sill happy.
+  </p>
+  <form data-newsletter novalidate>
+    <div class="field">
+      <label for={`${id}-email`}>Email</label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+    </div>
+    <button class="button button-primary" type="submit">Send me the cheat sheet</button>
+  </form>
+  <p class="form-status" data-newsletter-status hidden></p>
+</section>
+
+<script>
+  const forms = document.querySelectorAll('[data-newsletter]');
+  forms.forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = form.querySelector('input[name="email"]');
+      const status = form.parentElement?.querySelector('[data-newsletter-status]');
+      if (!(email instanceof HTMLInputElement) || !(status instanceof HTMLElement)) return;
+      if (!email.value || !email.checkValidity()) {
+        status.hidden = false;
+        status.textContent = 'Please enter a valid email so we can send the cheat sheet.';
+        email.focus();
+        return;
+      }
+      form.hidden = true;
+      status.hidden = false;
+      status.textContent =
+        'You are on the list. We will send the Windowsill Herb Cheat Sheet as soon as the note is ready. You can also print the preview from Guides & Printables.';
+    });
+  });
+</script>

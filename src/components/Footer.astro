@@ -1,0 +1,50 @@
+---
+import { SITE } from '../data/site';
+import { BOARDS } from '../data/boards';
+import { withBase } from '../data/paths';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src={withBase('/images/avatar-128.jpg')} alt="GreenSill basil plant in a cream pot" width="128" height="128" />
+        <div>
+          <strong>{SITE.name}</strong>
+          <div class="meta">{SITE.tagline}</div>
+        </div>
+      </div>
+      <p class="fine-print">
+        Practical notes for kitchen windows, small counters, and fresh herbs you can actually keep.
+      </p>
+    </div>
+    <div>
+      <strong>Boards</strong>
+      <ul>
+        {
+          BOARDS.map((board) => (
+            <li>
+              <a href={withBase(`/boards/${board.slug}`)}>{board.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <strong>Visit</strong>
+      <ul>
+        <li><a href={withBase('/guides')}>Guides & Printables</a></li>
+        <li><a href={withBase('/about')}>About</a></li>
+        <li><a href={withBase('/contact')}>Contact</a></li>
+        <li><a href={withBase('/privacy')}>Privacy Policy</a></li>
+        <li><a href={withBase('/affiliate-disclosure')}>Affiliate Disclosure</a></li>
+        <li>
+          <a href={SITE.pinterest} rel="noopener noreferrer">Pinterest {SITE.pinterestHandle}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="fine-print">© {new Date().getFullYear()} GreenSill. Grown for sunny kitchens.</p>
+  </div>
+</footer>

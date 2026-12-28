@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { BOARDS } from '../data/boards';
+import { SITE } from '../data/site';
+import { absoluteUrl, withBase } from '../data/paths';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const featured = posts.find((post) => post.id === '5-windowsill-herbs-cheat-sheet') ?? posts[0];
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  canonicalPath="/"
+  ogImage="/og.jpg"
+  keywords={[
+    'windowsill herb garden',
+    'indoor herb garden',
+    'microgreens',
+    'kitchen garden',
+  ]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    description: SITE.description,
+    url: absoluteUrl('/'),
+  }}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">From the sunny kitchen sill</p>
+        <h1>Fresh herbs, calm counters, and small-space growing that fits real mornings.</h1>
+        <p class="lede">
+          GreenSill is a practical journal for windowsill herbs, countertop microgreens, and easy green cooking. Start with the light and watering cheat sheet that matches our first Pinterest pin.
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href={withBase(`/posts/${featured.id}`)}>Read the herb cheat sheet</a>
+          <a class="button button-secondary" href={withBase('/guides')}>Browse guides</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img
+          src={withBase('/images/pin-001-bg.jpg')}
+          alt="Five fresh herbs in cream, terracotta, and sage pots on a sunny wooden kitchen windowsill: basil, mint, rosemary, parsley, and chives."
+          width="864"
+          height="1152"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The five boards</p>
+        <h2>Find the guide that matches your sill, tray, or recipe</h2>
+        <p>Each board follows the same rooms we pin on Pinterest: herbs, microgreens, kitchen habits, breakfast bowls, and small-space care.</p>
+      </div>
+      <div class="board-grid">
+        {
+          BOARDS.map((board) => (
+            <article class="board-card">
+              <a href={withBase(`/boards/${board.slug}`)}>
+                <img src={withBase(board.image)} alt={board.imageAlt} width="864" height="540" loading="lazy" />
+                <div class="card-body">
+                  <h3>{board.title}</h3>
+                  <p>{board.description}</p>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Latest guides</p>
+        <h2>Five launch reads for a brighter kitchen garden</h2>
+      </div>
+      <div class="card-grid latest">
+        {
+          posts.map((post) => (
+            <article class="post-card">
+              <a href={withBase(`/posts/${post.id}`)}>
+                <img src={withBase(post.data.hero)} alt={post.data.heroAlt} width={post.data.heroWidth} height={post.data.heroHeight} loading="lazy" />
+                <div class="card-body">
+                  <p class="pill">{post.data.board}</p>
+                  <h3>{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap reading">
+      <Newsletter />
+    </div>
+  </section>
+</BaseLayout>

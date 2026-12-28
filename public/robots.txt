@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timanovsergey9-crypto.github.io/greensill/sitemap.xml

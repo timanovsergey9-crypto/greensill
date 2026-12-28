@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../data/paths';
+---
+
+<BaseLayout
+  title="Affiliate Disclosure"
+  description="How GreenSill uses affiliate links, including Amazon Associates, and how product recommendations are chosen."
+  canonicalPath="/affiliate-disclosure"
+>
+  <section class="page-hero">
+    <div class="reading prose">
+      <p class="eyebrow">Clear links</p>
+      <h1>Affiliate Disclosure</h1>
+      <p class="meta">Last updated December 27, 2026</p>
+      <p>
+        GreenSill is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+      </p>
+      <p>
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+      <h2>How links appear</h2>
+      <p>
+        Some articles include a Kitchen Garden Essentials section with product ideas such as ceramic herb pots, a microgreens tray, herb shears, a plant mister, or a warm-white grow light. Those links open an Amazon search for the item.
+      </p>
+      <p>
+        If you buy something after following a link, GreenSill may earn a small commission. The price you pay stays the same.
+      </p>
+      <h2>How we choose products</h2>
+      <p>
+        We mention tools that match the guide on the page: pots with drainage, trays that rinse clean, and lights that suit a kitchen corner. A recommendation is editorial. You are free to use what you already own.
+      </p>
+      <h2>Other relationships</h2>
+      <p>
+        We may later work with additional affiliate or advertising partners. When that happens, paid or affiliate relationships will be disclosed on the relevant pages and updated here.
+      </p>
+      <p>
+        Questions about this disclosure can be sent through the <a href={withBase('/contact')}>contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
